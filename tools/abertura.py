@@ -209,7 +209,7 @@ def linea(xq):
     k = max(0, min(W - 20, int(xq) // 20 * 20))
     return centro_y.get(k, H * 0.55)
 
-T_PINCEL0, T_PINCEL1 = 1300, 3100      # cuándo cruza el pincel
+T_PINCEL0, T_PINCEL1 = 450, 2250      # cuándo cruza el pincel
 X_INI, X_FIN = -160.0, 2160.0
 def ease_pincel(p):
     # arranca decidido y frena al final, como un brazo
@@ -256,15 +256,14 @@ marcas = sorted([p for p in piezas if p['tipo'] == 'marca'], key=lambda p: p['d'
 garabatos = [p for p in marcas if p['s'][2] * p['s'][3] > 3000]
 puntos = [p for p in marcas if p['s'][2] * p['s'][3] <= 3000]
 for i, p in enumerate(garabatos):          # se trazan, de izquierda a derecha
-    p.update(modo='traza', t=3050 + i * 170, dur=560)
+    p.update(modo='traza', t=2200 + i * 170, dur=560)
 for p in puntos:                            # saltan en orden aleatorio, repartidos
-    p.update(modo='punto', t=int(rng.uniform(2850, 3950)), dur=280)
+    p.update(modo='punto', t=int(rng.uniform(2000, 3100)), dur=280)
 
 guion = dict(
     w=W, h=H, atlas=[anchoA, altoA],
-    texto=dict(t=200, dur=480, escalonado=520, x0=410, x1=1600),
-    pincel=dict(t0=T_PINCEL0, t1=T_PINCEL1, x0=X_INI, x1=X_FIN),
-    total=4200,
+        pincel=dict(t0=T_PINCEL0, t1=T_PINCEL1, x0=X_INI, x1=X_FIN),
+    total=3350,
     piezas=piezas,
 )
 with open(os.path.join(SALIDA, 'guion.json'), 'w') as f:

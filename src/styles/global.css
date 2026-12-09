@@ -311,7 +311,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   }
 }
 @keyframes dibujar { to { stroke-dashoffset: 0; } }
-.mastil__pie { display: grid; justify-items: center; gap: 0.9rem; margin-top: -2.2rem; text-align: center; position: relative; z-index: 1; }
+.mastil__pie { display: grid; justify-items: center; gap: 0.9rem; margin-top: -3.2rem; text-align: center; position: relative; z-index: 1; }
 .mastil__lema .nota {
   /* misma letra que el lema del cierre de página: nada de trazo a mano */
   font-family: var(--f-titulo);
@@ -851,23 +851,11 @@ html.abertura .mastil__imagen { opacity: 0; }
 /* si algo fallara, a los 9 segundos el encabezado de siempre aparece igual */
 html.abertura .mastil__imagen { animation: respaldo-abertura 0.4s 9s forwards; }
 @keyframes respaldo-abertura { to { opacity: 1; } }
-html.abertura .mastil { --inicio: 4.6s; }
+html.abertura .mastil { --inicio: 3.8s; }
 
-/* ───────── Portada: el saludo y el lema entran uno detrás del otro ───────── */
-.mastil { --inicio: 1.3s; --lema: 3.2s; }   /* el lema entra cuando termina de escribirse el saludo */
-@media (prefers-reduced-motion: no-preference) {
-  .mastil__pie .nota__flecha--baja {
-    clip-path: inset(0 0 100% 0);
-    animation: lema-flecha 0.55s ease-out forwards;
-    animation-delay: calc(var(--inicio) + var(--lema));
-  }
-  .mastil__pie .nota__texto {
-    opacity: 0;
-    translate: 0 0.8rem;
-    filter: blur(5px);
-    animation: lema-texto 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    animation-delay: calc(var(--inicio) + var(--lema) + 0.4s);
-  }
-}
-@keyframes lema-flecha { to { clip-path: inset(0 0 -12% 0); } }
-@keyframes lema-texto { to { opacity: 1; translate: 0 0; filter: blur(0); } }
+/* ───────── Portada: el saludo se escribe; todo lo demás ya está ───────── */
+.mastil { --inicio: 1.3s; }
+
+/* «cualquiera» está desde el primer momento: mientras carga la animación se ve solo el texto */
+html.abertura .mastil__lienzo { background: url('/arte/abertura/texto.webp') center / 100% 100% no-repeat; }
+html.abertura-lista .mastil__lienzo { background: none; }

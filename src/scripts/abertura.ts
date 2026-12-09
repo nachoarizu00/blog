@@ -16,7 +16,6 @@ type Pieza = {
 };
 type Guion = {
   w: number; h: number; total: number;
-  texto: { t: number; dur: number; escalonado: number; x0: number; x1: number };
   pincel: { t0: number; t1: number; x0: number; x1: number };
   piezas: Pieza[];
 };
@@ -70,7 +69,7 @@ export async function iniciarAbertura(canvas: HTMLCanvasElement, imagen: HTMLIma
   const ctx = canvas.getContext('2d')!;
   const filas = Math.ceil(H / PASO);
   const cerdas = hacerCerdas(filas, H);
-  const { pincel, texto: tx } = guion;
+  const { pincel } = guion;
 
   const frente = (t: number) => {
     if (t < pincel.t0) return -1e9;
@@ -135,20 +134,8 @@ export async function iniciarAbertura(canvas: HTMLCanvasElement, imagen: HTMLIma
       }
     }
 
-    // 3) las letras suben solas, de izquierda a derecha
-    if (t >= tx.t) {
-      const ancho = tx.x1 - tx.x0;
-      const dur = tx.dur;
-      for (let x = tx.x0 - 20; x < tx.x1 + 20; x += 6) {
-        const retraso = tx.t + clamp((x - tx.x0) / ancho) * tx.escalonado;
-        const p = clamp((t - retraso) / dur);
-        if (p <= 0) continue;
-        const e = outCubic(p);
-        ctx.globalAlpha = e;
-        ctx.drawImage(texto, x, 0, 6, H, x, (1 - e) * 22, 6, H);
-      }
-      ctx.globalAlpha = 1;
-    }
+    // 3) las letras ya están desde el primer momento: la pintura les pasa por detrás
+    ctx.drawImage(texto, 0, 0);
 
     // 4) las marcas negras, al final: los garabatos se trazan y los puntos saltan
     for (const pz of guion.piezas) {
