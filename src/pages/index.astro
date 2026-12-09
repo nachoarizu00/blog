@@ -16,6 +16,7 @@ const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7)
       <span class="mastil__lienzo">
         <Saludo />
         <img class="mastil__imagen" src="/arte/encabezado.webp" width="2000" height="667" alt="cualquiera" fetchpriority="high" decoding="async" />
+        <canvas class="mastil__abertura" aria-hidden="true"></canvas>
       </span>
     </h1>
     <div class="mastil__pie">
@@ -56,3 +57,23 @@ const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7)
     </a>
   </div>
 </Base>
+
+<script>
+  import { iniciarAbertura } from '../scripts/abertura';
+
+  // La apertura se ve una sola vez por visita; si se vuelve a la portada, ya está todo en su lugar.
+  function abrir() {
+    const canvas = document.querySelector<HTMLCanvasElement>('.mastil__abertura');
+    const imagen = document.querySelector<HTMLImageElement>('.mastil__imagen');
+    const activa = document.documentElement.classList.contains('abertura');
+    if (!canvas || !imagen) return;
+    if (!activa) { canvas.remove(); return; }
+    try { sessionStorage.setItem('abertura', '1'); } catch {}
+    iniciarAbertura(canvas, imagen).catch(() => {
+      // si algo falla, que se vea el encabezado de siempre
+      document.documentElement.classList.remove('abertura');
+      canvas.remove();
+    });
+  }
+  document.addEventListener('astro:page-load', abrir);
+</script>
