@@ -779,6 +779,14 @@ main:has(.nosotros) .nosotros__lienzo { width: 100%; margin-left: 0; }
     mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
   }
   .pieza--principal.pieza--con-imagen .pieza__dek { margin-left: 0; }
+  /* en el resto de las piezas, la imagen va a la izquierda del texto */
+  .pieza--con-imagen:not(.pieza--principal) {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .pieza--con-imagen:not(.pieza--principal) > *:not(.pieza__imagen):not(.pieza__cubre) { grid-column: 2; }
+  .pieza--con-imagen:not(.pieza--principal) .pieza__imagen { grid-column: 1; grid-row: 1 / span 4; margin: 0; width: 100%; align-self: start; }
 }
 
 /* En el artículo: respeta los márgenes del texto */
