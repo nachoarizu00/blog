@@ -1,9 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nota from '../components/Nota.astro';
+import EditorialLayer from '../components/EditorialLayer.astro';
+import EditorialDecoration from '../components/EditorialDecoration.astro';
 ---
 <Base titulo="Contacto">
-  <section class="archivo">
+  <EditorialLayer>
+    {/* Contacto: íntimo y manuscrito, pocos trazos negros y una sola mancha de color */}
+    <EditorialDecoration imagen="trazo-arco" prioridad
+      escritorio={{ der: '7vw', arriba: '9rem', ancho: '27vw', rotacion: -4 }}
+      tableta={{ der: '4vw', ancho: '38vw' }}
+      movil={{ der: '-8vw', arriba: '8rem', ancho: '64vw', opacidad: 0.85 }} />
+    <EditorialDecoration imagen="estrella"
+      escritorio={{ izq: '9vw', arriba: '52%', ancho: '4.5vw', rotacion: 12 }}
+      tableta={{ izq: '6vw', ancho: '8vw' }}
+      movil={{ izq: '8vw', arriba: '56%', ancho: '14vw' }} />
+    <EditorialDecoration imagen="puntos-negros"
+      escritorio={{ izq: '24vw', abajo: '14%', ancho: '7vw' }}
+      tableta={{ izq: '20vw', ancho: '11vw' }}
+      movil={{ izq: '40vw', abajo: '16%', ancho: '22vw' }} />
+    <EditorialDecoration imagen="salpicadura"
+      escritorio={{ der: '-1vw', abajo: '4%', ancho: '13vw', rotacion: 8 }}
+      tableta={{ der: '-2vw', ancho: '20vw' }}
+      movil={{ der: '-6vw', abajo: '5%', ancho: '34vw', opacidad: 0.8 }} />
+    <EditorialDecoration imagen="subrayado-negro"
+      escritorio={{ izq: '-4vw', abajo: '5%', ancho: '26vw', rotacion: -3 }}
+      tableta={{ izq: '-6vw', ancho: '36vw' }}
+      movil={{ izq: '-14vw', abajo: '5%', ancho: '60vw' }} />
+  </EditorialLayer>
+  <section class="archivo archivo--amplio">
     <header class="archivo__encabezado">
       <h1 class="archivo__titulo">contacto</h1>
       <p class="etiqueta">Próximamente</p>

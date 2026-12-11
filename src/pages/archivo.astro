@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import EditorialLayer from '../components/EditorialLayer.astro';
+import EditorialDecoration from '../components/EditorialDecoration.astro';
 import { todosLosArticulos, fechaCorta, rutaArticulo, minutosDeLectura } from '../lib/articulos';
 
 const articulos = await todosLosArticulos();
@@ -10,6 +12,33 @@ for (const art of articulos) {
 }
 ---
 <Base titulo="Archivo" descripcion="Todo lo publicado en cualquiera, del más reciente al más antiguo.">
+  <EditorialLayer>
+    {/* Archivo: fragmentos sueltos, escala chica, repartidos por el margen */}
+    <EditorialDecoration imagen="subrayado" prioridad
+      escritorio={{ izq: '40vw', arriba: '7rem', ancho: '19vw', rotacion: -3 }}
+      tableta={{ izq: '44vw', arriba: '8.5rem', ancho: '24vw' }}
+      movil={{ der: '-10vw', arriba: '9rem', ancho: '54vw', opacidad: 0.8 }} />
+    <EditorialDecoration imagen="salpicadura"
+      escritorio={{ izq: '-3vw', arriba: '30%', ancho: '12vw', rotacion: -10 }}
+      tableta={{ izq: '-5vw', ancho: '13vw', opacidad: 0.5 }}
+      movil={{ izq: '-12vw', arriba: '31%', ancho: '26vw', opacidad: 0.3 }} />
+    <EditorialDecoration imagen="estrella"
+      escritorio={{ izq: '14vw', arriba: '42%', ancho: '3.6vw', rotacion: 10 }}
+      tableta={{ ocultar: true }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="trazo-ola"
+      escritorio={{ izq: '-3vw', arriba: '56%', ancho: '16vw', rotacion: 8 }}
+      tableta={{ ocultar: true }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="puntos-negros"
+      escritorio={{ izq: '9vw', arriba: '72%', ancho: '6.5vw' }}
+      tableta={{ ocultar: true }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="rincon" espejo
+      escritorio={{ izq: '-8vw', abajo: '2%', ancho: '19vw', rotacion: 180 }}
+      tableta={{ izq: '-9vw', abajo: '-2rem', ancho: '28vw' }}
+      movil={{ izq: '-14vw', abajo: '-1.5rem', ancho: '46vw', opacidad: 0.7 }} />
+  </EditorialLayer>
   <section class="archivo">
     <header class="archivo__encabezado">
       <h1 class="archivo__titulo">archivo</h1>

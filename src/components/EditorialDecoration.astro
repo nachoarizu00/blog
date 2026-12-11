@@ -1,0 +1,70 @@
+---
+// Una pieza de la biblioteca gráfica editorial (public/images/editorial, generada con tools/editorial.py).
+// Se coloca por posición, escala, rotación y opacidad, con valores propios por tamaño de pantalla.
+// Lo que no se define en «tableta» se hereda de «escritorio»; lo que no se define en «movil», de «tableta».
+import catalogo from '../../public/images/editorial/catalogo.json';
+
+interface Punto {
+  /** distancia al borde izquierdo / derecho (cualquier unidad CSS; negativa = se sale de la pantalla) */
+  izq?: string;
+  der?: string;
+  /** distancia al borde superior / inferior de la página */
+  arriba?: string;
+  abajo?: string;
+  /** ancho de la pieza: es la escala (el alto sigue la proporción) */
+  ancho?: string;
+  rotacion?: number;
+  opacidad?: number;
+  ocultar?: boolean;
+}
+interface Props {
+  imagen: keyof typeof catalogo;
+  espejo?: boolean;
+  escritorio?: Punto;
+  tableta?: Punto;
+  movil?: Punto;
+  /** aparece y se desvanece con el scroll (solo donde el navegador lo permite) */
+  aparece?: boolean;
+  /** se carga de inmediato (piezas que se ven al abrir la página) */
+  prioridad?: boolean;
+}
+const { imagen, espejo = false, escritorio, tableta, movil, aparece = false, prioridad = false } = Astro.props;
+const { ancho, alto, chico } = catalogo[imagen];
+
+// el navegador elige la versión liviana o la completa según el ancho con que se dibuja en cada tamaño de pantalla
+const anchoEn = (p?: Punto) => p?.ancho;
+const aT = anchoEn(tableta) ?? anchoEn(escritorio) ?? '20vw';
+const aM = anchoEn(movil) ?? aT;
+const aD = anchoEn(escritorio) ?? '20vw';
+const sizes = `(min-width: 1024px) ${aD}, (min-width: 640px) ${aT}, ${aM}`;
+const srcset = chico ? `/images/editorial/${imagen}-s.webp 720w, /images/editorial/${imagen}.webp ${ancho}w` : undefined;
+
+function variables(prefijo: string, p?: Punto): Record<string, string> {
+  const v: Record<string, string> = {};
+  if (!p) return v;
+  // si un tamaño ancla a otro borde, el borde opuesto se libera para que no se estire
+  if (p.izq !== undefined || p.der !== undefined) { v[`--${prefijo}-l`] = p.izq ?? 'auto'; v[`--${prefijo}-r`] = p.der ?? 'auto'; }
+  if (p.arriba !== undefined || p.abajo !== undefined) { v[`--${prefijo}-t`] = p.arriba ?? 'auto'; v[`--${prefijo}-b`] = p.abajo ?? 'auto'; }
+  if (p.ancho) v[`--${prefijo}-w`] = p.ancho;
+  if (p.rotacion !== undefined) v[`--${prefijo}-rot`] = `${p.rotacion}deg`;
+  if (p.opacidad !== undefined) v[`--${prefijo}-op`] = String(p.opacidad);
+  if (p.ocultar !== undefined) v[`--${prefijo}-disp`] = p.ocultar ? 'none' : 'block';
+  return v;
+}
+const estilo = Object.entries({ ...variables('d', escritorio), ...variables('t', tableta), ...variables('m', movil) })
+  .map(([k, v]) => `${k}:${v}`).join(';');
+---
+<img
+  class:list={['ed', { 'ed--espejo': espejo, 'ed--aparece': aparece }]}
+  style={estilo}
+  src={`/images/editorial/${imagen}.webp`}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  width={ancho}
+  height={alto}
+  alt=""
+  aria-hidden="true"
+  loading={prioridad ? 'eager' : 'lazy'}
+  decoding="async"
+  draggable="false"
+/>

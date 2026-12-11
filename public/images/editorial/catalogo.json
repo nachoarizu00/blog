@@ -1,0 +1,57 @@
+{
+ "subrayado": {
+  "ancho": 853,
+  "alto": 582,
+  "chico": true
+ },
+ "rincon": {
+  "ancho": 1428,
+  "alto": 934,
+  "chico": true
+ },
+ "vertical": {
+  "ancho": 941,
+  "alto": 1470,
+  "chico": true
+ },
+ "diagonal": {
+  "ancho": 1744,
+  "alto": 847,
+  "chico": true
+ },
+ "trazo-arco": {
+  "ancho": 603,
+  "alto": 326,
+  "chico": false
+ },
+ "trazo-ola": {
+  "ancho": 536,
+  "alto": 221,
+  "chico": false
+ },
+ "trazo-curva": {
+  "ancho": 750,
+  "alto": 389,
+  "chico": false
+ },
+ "estrella": {
+  "ancho": 139,
+  "alto": 202,
+  "chico": false
+ },
+ "puntos-negros": {
+  "ancho": 194,
+  "alto": 216,
+  "chico": false
+ },
+ "salpicadura": {
+  "ancho": 310,
+  "alto": 400,
+  "chico": false
+ },
+ "subrayado-negro": {
+  "ancho": 850,
+  "alto": 298,
+  "chico": true
+ }
+}

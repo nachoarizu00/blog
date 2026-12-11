@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Titulo from '../../components/Titulo.astro';
 import Marca from '../../components/Marca.astro';
+import EditorialLayer from '../../components/EditorialLayer.astro';
+import EditorialDecoration from '../../components/EditorialDecoration.astro';
 import { todosLosArticulos, fechaLarga, minutosDeLectura, rutaArticulo } from '../../lib/articulos';
 
 export async function getStaticPaths() {
@@ -18,6 +20,21 @@ const { Content } = articulo.cuerpo.tipo === 'markdown' ? await render(articulo.
 const { title, dek, autor, fecha, seccion, enfasis } = articulo.data;
 ---
 <Base titulo={title} descripcion={dek}>
+  <EditorialLayer>
+    {/* Artículos: apenas unos toques en el margen derecho, siempre al servicio de la lectura */}
+    <EditorialDecoration imagen="trazo-ola"
+      escritorio={{ der: '2vw', arriba: '4.5rem', ancho: '13vw', rotacion: -4 }}
+      tableta={{ der: '2vw', ancho: '18vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="estrella"
+      escritorio={{ der: '9vw', arriba: '46%', ancho: '3.4vw', rotacion: 10 }}
+      tableta={{ der: '4vw', arriba: '46%', ancho: '6vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="salpicadura"
+      escritorio={{ der: '-2vw', abajo: '5%', ancho: '10vw', rotacion: 10 }}
+      tableta={{ der: '-3vw', abajo: '5%', ancho: '16vw' }}
+      movil={{ der: '-8vw', abajo: '3%', ancho: '28vw', opacidad: 0.8 }} />
+  </EditorialLayer>
   <article class="texto">
     <header class="texto__encabezado">
       <p class="etiqueta"><a href="/archivo/">{seccion}</a> · {fechaLarga(fecha)}</p>

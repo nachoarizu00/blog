@@ -1,27 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import Marca from '../components/Marca.astro';
+import EditorialLayer from '../components/EditorialLayer.astro';
+import EditorialDecoration from '../components/EditorialDecoration.astro';
 
-// Decoraciones recortadas de la ilustración original (public/arte/nosotros/).
-// Posiciones en % del lienzo.
-const decoraciones = [
-  { nombre: 'garabato-1', ancho: 185, alto: 115 },
-  { nombre: 'salpicadura-1', ancho: 334, alto: 290 },
-  { nombre: 'salpicadura-2', ancho: 140, alto: 275 },
-  { nombre: 'puntos-1', ancho: 84, alto: 210 },
-  { nombre: 'garabato-2', ancho: 105, alto: 290 },
-  { nombre: 'garabato-3', ancho: 80, alto: 125 },
-  { nombre: 'salpicadura-3', ancho: 140, alto: 410 },
-  { nombre: 'garabato-4', ancho: 179, alto: 211 },
-];
 ---
 <Base logoImagen titulo="Nosotros" descripcion="Nada que ver. Hasta que sí.">
+  <EditorialLayer>
+    {/* Nosotros: composición pictórica en los márgenes, asimétrica; el texto queda libre en el centro */}
+    <EditorialDecoration imagen="rincon" espejo prioridad aparece
+      escritorio={{ der: '-1vw', arriba: '-1vw', ancho: '27vw' }}
+      tableta={{ ancho: '28vw' }}
+      movil={{ ancho: '46vw', arriba: '-3vw', opacidad: 0.6 }} />
+    <EditorialDecoration imagen="vertical" aparece
+      escritorio={{ izq: '-10vw', arriba: '19%', ancho: '25vw', rotacion: 3 }}
+      tableta={{ izq: '-17vw', ancho: '30vw', opacidad: 0.5 }}
+      movil={{ izq: '-26vw', arriba: '22%', ancho: '40vw', opacidad: 0.4 }} />
+    <EditorialDecoration imagen="diagonal" aparece
+      escritorio={{ der: '-9vw', abajo: '4%', ancho: '33vw', rotacion: -2 }}
+      tableta={{ der: '-12vw', abajo: '-2rem', ancho: '42vw', opacidad: 0.6 }}
+      movil={{ der: '-22vw', abajo: '-2.5rem', ancho: '72vw', opacidad: 0.55 }} />
+    <EditorialDecoration imagen="trazo-ola" aparece
+      escritorio={{ izq: '3vw', arriba: '8%', ancho: '15vw', rotacion: -5 }}
+      tableta={{ izq: '2vw', arriba: '6%', ancho: '17vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="estrella" aparece
+      escritorio={{ der: '5vw', arriba: '41%', ancho: '4vw', rotacion: -12 }}
+      tableta={{ der: '3vw', ancho: '6vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="puntos-negros" aparece
+      escritorio={{ izq: '5vw', abajo: '17%', ancho: '8vw' }}
+      tableta={{ ocultar: true }}
+      movil={{ ocultar: true }} />
+  </EditorialLayer>
   <section class="nosotros">
     <div class="nosotros__lienzo">
-      {decoraciones.map((d) => (
-        <img class={`nosotros__deco nosotros__deco--${d.nombre}`} src={`/arte/nosotros/${d.nombre}.webp`} width={d.ancho} height={d.alto} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-      ))}
-
       <div class="nosotros__texto">
         <h1 class="solo-lectores">Nosotros</h1>
 

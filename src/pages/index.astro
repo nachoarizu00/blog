@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Nota from '../components/Nota.astro';
 import Marca from '../components/Marca.astro';
 import Pieza from '../components/Pieza.astro';
-import Pincelada from '../components/Pincelada.astro';
+import EditorialLayer from '../components/EditorialLayer.astro';
+import EditorialDecoration from '../components/EditorialDecoration.astro';
 import Saludo from '../components/Saludo.astro';
 import { todosLosArticulos, rutaArticulo } from '../lib/articulos';
 
@@ -11,6 +12,34 @@ import { todosLosArticulos, rutaArticulo } from '../lib/articulos';
 const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7);
 ---
 <Base portada>
+  <EditorialLayer>
+    {/* Principal: escala grande y cortes fuertes contra los bordes; el logo queda despejado */}
+    <EditorialDecoration imagen="vertical"
+      escritorio={{ izq: '-14vw', arriba: '44%', ancho: '24vw', rotacion: -4 }}
+      tableta={{ izq: '-20vw', arriba: '43%', ancho: '32vw', opacidad: 0.75 }}
+      movil={{ izq: '-32vw', arriba: '44%', ancho: '46vw', opacidad: 0.3 }} />
+    <EditorialDecoration imagen="diagonal"
+      escritorio={{ der: '-31vw', arriba: '56%', ancho: '56vw', rotacion: 3 }}
+      tableta={{ der: '-34vw', arriba: '52%', ancho: '76vw' }}
+      movil={{ der: '-56vw', arriba: '52%', ancho: '100vw', opacidad: 0.32 }} />
+    <EditorialDecoration imagen="salpicadura"
+      escritorio={{ der: '-2vw', abajo: '2%', ancho: '15vw', rotacion: 12 }}
+      tableta={{ der: '-3vw', abajo: '2%', ancho: '22vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="trazo-curva"
+      escritorio={{ izq: '-5vw', arriba: '64%', ancho: '22vw', rotacion: -6 }}
+      tableta={{ ocultar: true }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="estrella"
+      escritorio={{ der: '3vw', arriba: '37%', ancho: '4.5vw', rotacion: 14 }}
+      tableta={{ der: '3vw', arriba: '37%', ancho: '7vw' }}
+      movil={{ ocultar: true }} />
+    <EditorialDecoration imagen="puntos-negros"
+      escritorio={{ der: '4vw', arriba: '21%', ancho: '8vw' }}
+      tableta={{ der: '4vw', arriba: '20%', ancho: '12vw' }}
+      movil={{ ocultar: true }} />
+  </EditorialLayer>
+
   <section class="mastil">
     <h1 class="mastil__banda">
       <span class="mastil__lienzo">
@@ -27,8 +56,6 @@ const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7)
   </section>
 
   <div class="pared">
-    <Pincelada tipo="garabatos-a" class="suelta suelta--1" />
-    <Pincelada tipo="garabatos-c" class="suelta suelta--3" />
 
     {principal && <Pieza articulo={principal} variante="principal" marca="subrayado" />}
 
