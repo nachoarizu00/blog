@@ -38,6 +38,15 @@ def solo_negro(a: np.ndarray, piso: float = 0.24) -> np.ndarray:
     return np.clip(np.dstack([negro, alfa * 255]) + 0.5, 0, 255).astype(np.uint8)
 
 
+def solo_celeste(a: np.ndarray) -> np.ndarray:
+    """Quita todo lo que no sea celeste (por ejemplo, el borde de un trazo negro que cae dentro del recorte)."""
+    rgba = color_a_alfa(a)
+    f = a.astype(np.float64)
+    gris = (f[..., 2] - f[..., 0]) < 40       # el celeste tiene mucho más azul que rojo
+    rgba[..., 3] = np.where(gris, 0, rgba[..., 3])
+    return rgba
+
+
 def guardar(rgba: np.ndarray, nombre: str, caja_alfa: int = 6) -> tuple:
     al = rgba[..., 3] > caja_alfa
     ys, xs = np.where(al)
@@ -88,7 +97,7 @@ recortes_negros = {
 }
 for nombre, (x0, y0, x1, y1) in recortes_negros.items():
     catalogo[nombre] = guardar(solo_negro(hoja[y0:y1, x0:x1]), nombre)
-catalogo['salpicadura'] = guardar(color_a_alfa(hoja[40:440, 20:330]), 'salpicadura')
+catalogo['salpicadura'] = guardar(solo_celeste(hoja[40:440, 20:270]), 'salpicadura')
 # la pincelada del subrayado, separada en celeste y en negro
 sub = leer('trazo-b')
 catalogo['subrayado-negro'] = guardar(solo_negro(sub), 'subrayado-negro')

@@ -203,7 +203,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   font-family: var(--f-mano);
   font-size: clamp(1.7rem, 2.4vw, 2.3rem);
   line-height: 0.95;
-  color: var(--coral);
+  color: var(--tinta);
   rotate: -3deg;
   pointer-events: none;
 }
@@ -213,7 +213,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   height: auto;
   overflow: visible;
   fill: none;
-  stroke: var(--coral);
+  stroke: var(--tinta);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -758,7 +758,7 @@ main:has(.nosotros) .nosotros__lienzo { width: 100%; margin-left: 0; }
 .archivo__marca-texto { position: relative; display: block; text-align: center; }
 .archivo__marcador {
   position: absolute; inset: -0.2em -0.35em; width: calc(100% + 0.7em); height: calc(100% + 0.4em);
-  overflow: visible; fill: none; stroke: var(--coral); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible; fill: none; stroke: var(--tinta); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round;
 }
 .archivo__marcador path { vector-effect: non-scaling-stroke; }
 .archivo__marcador .repaso { stroke-width: 1.6px; opacity: 0.7; }
