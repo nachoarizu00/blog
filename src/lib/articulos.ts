@@ -22,9 +22,26 @@ export interface Articulo {
   data: DatosArticulo;
   /** imagen que acompaña al título en la portada */
   imagen?: ImagenArticulo;
+  /** imagen propia de la portada (si existe, la portada usa esta y el artículo conserva `imagen`) */
+  imagenPortada?: ImagenArticulo;
   /** texto plano, para calcular el tiempo de lectura */
   texto: string;
   cuerpo: { tipo: 'html'; html: string } | { tipo: 'markdown'; entrada: CollectionEntry<'articulos'> };
+}
+
+// Imágenes que la portada usa en lugar de la del artículo. `titulo` se busca dentro del título (sin tildes ni mayúsculas).
+const IMAGENES_PORTADA: { titulo: string; imagen: ImagenArticulo }[] = [
+  {
+    titulo: 'se queda con las redes en octavia',
+    imagen: { url: '/images/portada/octavia.webp', alt: '', width: 1147, height: 765 },
+  },
+];
+const plano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function conImagenDePortada(lista: Articulo[]): Articulo[] {
+  return lista.map((a) => {
+    const f = IMAGENES_PORTADA.find((x) => plano(a.data.title).includes(plano(x.titulo)));
+    return f ? { ...a, imagenPortada: f.imagen } : a;
+  });
 }
 
 const sanity = createClient({
@@ -102,7 +119,7 @@ export function todosLosArticulos(): Promise<Articulo[]> {
 async function cargar(): Promise<Articulo[]> {
   try {
     const publicados = await desdeSanity();
-    if (publicados.length) return publicados;
+    if (publicados.length) return conImagenDePortada(publicados);
     console.warn('[cualquiera] Sanity no tiene artículos todavía: se usan los textos de ejemplo.');
   } catch (error) {
     console.warn('[cualquiera] No se pudo leer Sanity: se usan los textos de ejemplo.', error);
