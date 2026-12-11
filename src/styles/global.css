@@ -285,7 +285,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
 }
 .mastil__imagen { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: brightness(1.006); /* el fondo de la imagen es 254: lo lleva a blanco puro */ }
 @media (max-width: 899px) {
-  .mastil__lienzo { width: 150vw; left: 50%; translate: -50% 0; }
+  .mastil__lienzo { width: 100vw; }
 }
 
 /* saludo escrito a mano: la letra aparece trazo a trazo, siguiendo la caligrafía */
@@ -888,4 +888,24 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
 @media (prefers-reduced-motion: reduce) {
   .fila__titulo .pincel, .texto__siguiente .marca { transition: none; }
   .pieza__titulo::before { animation: none !important; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ───────── Celular: portada simple y pareja ─────────
+   una sola columna, todos los títulos del mismo tamaño y alineados, imagen siempre debajo del texto */
+@media (max-width: 899px) {
+  .pared { display: grid; gap: 0; }
+  .pared > .pieza {
+    --tam: clamp(2rem, 9vw, 2.6rem);
+    --peso: 600;
+    margin: 0;
+    padding: 2.4rem 0;
+    border-top: 1px solid var(--regla);
+    gap: 0.8rem;
+  }
+  .pared > .pieza:first-child { border-top: 0; padding-top: 1rem; }
+  .pared > .pieza .pieza__titulo { line-height: 1; letter-spacing: -0.02em; font-style: normal; }
+  .pared > .pieza .pieza__dek,
+  .pared > .pieza--principal .pieza__dek { font-size: 1.1rem; line-height: 1.45; font-style: normal; color: var(--tinta-suave); margin: 0; max-width: none; }
+  .pared > .pieza .pieza__imagen { margin: 0.6rem 0 0; width: 100%; }
+  .pared > .todo { margin: 2.4rem 0 0; font-size: clamp(1.6rem, 8vw, 2.2rem); }
 }
