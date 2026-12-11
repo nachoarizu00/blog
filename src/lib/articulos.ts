@@ -33,7 +33,7 @@ export interface Articulo {
 const IMAGENES_PORTADA: { titulo: string; imagen: ImagenArticulo }[] = [
   {
     titulo: 'se queda con las redes en octavia',
-    imagen: { url: '/images/portada/octavia.webp', alt: '', width: 1147, height: 765 },
+    imagen: { url: '/images/portada/octavia.webp', alt: '', width: 1448, height: 1086 },
   },
 ];
 const plano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
