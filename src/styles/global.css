@@ -293,6 +293,8 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
 .mastil__imagen { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: brightness(1.006); /* el fondo de la imagen es 254: lo lleva a blanco puro */ }
 @media (max-width: 899px) {
   .mastil__lienzo { width: 100vw; }
+  .mastil { margin-top: -0.7rem; }
+  .mastil__banda { padding-top: 1.5rem; }   /* lugar para el saludo, que sube sobre el logo */
 }
 
 /* saludo escrito a mano: la letra aparece trazo a trazo, siguiendo la caligrafía */
@@ -316,6 +318,10 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   }
 }
 @keyframes dibujar { to { stroke-dashoffset: 0; } }
+/* en celular el logo se achica y el saludo no puede bajar sobre el garabato: sube y se achica un poco */
+@media (max-width: 899px) {
+  .saludo { top: -9%; width: max(27cqw, 12.5rem); }
+}
 .nota--bajando { flex-direction: column-reverse; align-items: center; gap: 0.3rem; }
 .nota__flecha--baja { width: 2.4rem; height: auto; }
 
@@ -826,7 +832,7 @@ html.abertura-lista .mastil__lienzo { background: none; }
 /* ═════════ Decoración editorial (biblioteca de pinceladas) ═════════ */
 main { position: relative; isolation: isolate; }
 /* la capa ocupa todo <main> y toda la pantalla, por detrás del contenido; recorta lo que se sale */
-main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; margin: 0; padding: 0; overflow: clip; pointer-events: none; }
+main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; margin: 0; padding: 0; overflow-x: clip; overflow-y: visible; pointer-events: none; }
 .ed {
   position: absolute; max-width: none; height: auto;
   display: var(--d-disp, block);
