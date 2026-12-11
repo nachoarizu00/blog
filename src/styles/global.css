@@ -935,3 +935,20 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   .ed-banda--centro .ed-banda__img { margin-inline: auto; }
   .ed-banda + .pieza { border-top: 0; }
 }
+
+/* El texto convive con la pieza: la bordea siguiendo su contorno (celular y tableta angosta) */
+@media (max-width: 899px) {
+  .nosotros__lienzo { overflow-x: clip; }
+  .ed-banda--flota {
+    display: block;
+    float: left;
+    width: min(var(--b-w, 34vw), 14rem);
+    overflow: visible;
+    margin: 0.2rem 0.4rem 0.4rem var(--b-s, -8vw);
+    shape-outside: var(--b-img);
+    shape-image-threshold: 0.15;
+    shape-margin: 0.9rem;
+  }
+  .ed-banda--flota.ed-banda--der { float: right; margin: 0.2rem var(--b-s, -8vw) 0.4rem 0.4rem; }
+  .ed-banda--flota .ed-banda__img { width: 100%; margin: 0 !important; }
+}

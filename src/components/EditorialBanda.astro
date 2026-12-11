@@ -14,15 +14,17 @@ interface Props {
   rotacion?: number;
   opacidad?: number;
   espejo?: boolean;
+  /** el texto bordea la pieza (sigue su contorno) en lugar de dejarla en una fila propia */
+  flota?: boolean;
   /** espacio que se resta arriba y abajo para acercar la pieza a los textos */
   ajuste?: string;
 }
-const { imagen, ancho = '70vw', lado = 'izq', sangrado = '-8vw', rotacion = 0, opacidad = 1, espejo = false, ajuste = '0rem' } = Astro.props;
+const { imagen, ancho = '70vw', lado = 'izq', sangrado = '-8vw', rotacion = 0, opacidad = 1, espejo = false, ajuste = '0rem', flota = false } = Astro.props;
 const { ancho: w, alto: h, chico } = catalogo[imagen];
 const srcset = chico ? `/images/editorial/${imagen}-s.webp 720w, /images/editorial/${imagen}.webp ${w}w` : undefined;
-const estilo = `--b-w:${ancho};--b-rot:${rotacion}deg;--b-op:${opacidad};--b-aj:${ajuste};--b-s:${sangrado}`;
+const estilo = `--b-w:${ancho};--b-rot:${rotacion}deg;--b-op:${opacidad};--b-aj:${ajuste};--b-s:${sangrado};--b-img:url(/images/editorial/${imagen}.webp)`;
 ---
-<div class={`ed-banda ed-banda--${lado}`} style={estilo} aria-hidden="true">
+<div class:list={['ed-banda', `ed-banda--${lado}`, { 'ed-banda--flota': flota }]} style={estilo} aria-hidden="true">
   <img
     class:list={{ 'ed-banda__img': true, 'ed--espejo': espejo }}
     src={`/images/editorial/${imagen}.webp`}
@@ -31,7 +33,7 @@ const estilo = `--b-w:${ancho};--b-rot:${rotacion}deg;--b-op:${opacidad};--b-aj:
     width={w}
     height={h}
     alt=""
-    loading="lazy"
+    loading={flota ? 'eager' : 'lazy'}
     decoding="async"
     draggable="false"
   />
