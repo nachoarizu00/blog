@@ -869,22 +869,22 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   pointer-events: none;
   background: url('/images/editorial/redondel.webp') center / 100% 100% no-repeat;
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity 0.12s;
 }
 @media (hover: hover) {
   .fila a:hover .pincel, .texto__siguiente a:hover .marca { background-size: 100% 100%; }
-  .pieza:hover .pieza__titulo::before { opacity: 1; animation: redondel 0.75s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+  .pieza:hover .pieza__titulo::before { opacity: 1; animation: redondel 0.4s cubic-bezier(0.25, 0.6, 0.4, 1) both; }
 }
 .fila a:focus-visible .pincel, .texto__siguiente a:focus-visible .marca { background-size: 100% 100%; }
-.pieza__titulo:has(a:focus-visible)::before { opacity: 1; animation: redondel 0.75s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+.pieza__titulo:has(a:focus-visible)::before { opacity: 1; animation: redondel 0.4s cubic-bezier(0.25, 0.6, 0.4, 1) both; }
 @keyframes redondel {
   from { --giro: 0deg; }
-  to { --giro: 360deg; }
+  to { --giro: 405deg; }
 }
 @supports (mask-image: conic-gradient(#000, #000)) {
   .pieza__titulo::before {
-    -webkit-mask-image: conic-gradient(from 200deg at 50% 50%, #000 var(--giro), transparent calc(var(--giro) + 0.5deg));
-    mask-image: conic-gradient(from 200deg at 50% 50%, #000 var(--giro), transparent calc(var(--giro) + 0.5deg));
+    -webkit-mask-image: conic-gradient(from 25deg at 49% 53%, #000 calc(var(--giro) - 45deg), transparent var(--giro));
+    mask-image: conic-gradient(from 25deg at 49% 53%, #000 calc(var(--giro) - 45deg), transparent var(--giro));
   }
 }
 @media (prefers-reduced-motion: reduce) {
