@@ -13,11 +13,11 @@ import EditorialBanda from '../components/EditorialBanda.astro';
       tableta={{ der: '4vw', ancho: '38vw' }}
       movil={{ ocultar: true }} />
     <EditorialDecoration imagen="estrella"
-      escritorio={{ izq: '9vw', arriba: '52%', ancho: '4.5vw', rotacion: 12 }}
+      escritorio={{ izq: '47vw', arriba: '47%', ancho: '4.5vw', rotacion: 12 }}
       tableta={{ izq: '6vw', ancho: '8vw' }}
       movil={{ ocultar: true }} />
     <EditorialDecoration imagen="puntos-negros"
-      escritorio={{ izq: '24vw', abajo: '14%', ancho: '7vw' }}
+      escritorio={{ izq: '30vw', abajo: '8%', ancho: '7vw' }}
       tableta={{ izq: '20vw', ancho: '11vw' }}
       movil={{ izq: '40vw', abajo: '16%', ancho: '22vw' }} />
     <EditorialDecoration imagen="rincon"
@@ -32,9 +32,13 @@ import EditorialBanda from '../components/EditorialBanda.astro';
   <section class="archivo archivo--amplio">
     <header class="archivo__encabezado">
       <h1 class="archivo__titulo">contacto</h1>
-      <p class="etiqueta">Próximamente</p>
-      <Nota class="archivo__nota">estamos escribiendo esto</Nota>
+      <Nota class="archivo__nota">leemos todo</Nota>
     </header>
+    <div class="contacto">
+      <p class="contacto__frase">Si tenés algo para decir, para proponer o para discutir, escribinos.</p>
+      <p class="contacto__mail-fila"><a class="contacto__mail" href="mailto:contacto@cualquieraonline.com">contacto@cualquieraonline.com</a></p>
+      <p class="contacto__detalle">Textos, ideas, correcciones, cosas que no entran en ninguna categoría.</p>
+    </div>
     <EditorialBanda imagen="trazo-arco" lado="der" ancho="78vw" sangrado="-12vw" rotacion={-4} ajuste="0.5rem" />
     <EditorialBanda imagen="estrella" lado="izq" ancho="15vw" sangrado="8vw" rotacion={12} />
   </section>
