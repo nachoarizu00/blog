@@ -368,7 +368,15 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   letter-spacing: -0.03em;
   word-spacing: 0.1em;
 }
-.todo .marca { font-variation-settings: 'wght' 500, 'opsz' 144, 'WONK' 0, 'SOFT' 0; font-style: italic; }
+.todo__palabra {
+  position: relative;
+  font-variation-settings: 'wght' 500, 'opsz' 144, 'WONK' 0, 'SOFT' 0;
+  font-style: italic;
+  /* pincelazo celeste de fondo, el mismo de los hovers */
+  background: url('/images/editorial/pincel.webp') center / 100% 100% no-repeat;
+  padding: 0.14em 0.5em;
+  margin: -0.14em -0.2em;
+}
 .todo__flecha { display: inline-block; font-family: var(--f-texto); transition: translate 0.3s ease; }
 .todo:hover .todo__flecha { translate: 0.15em 0; }
 
@@ -914,7 +922,7 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   .pared > .pieza .pieza__dek,
   .pared > .pieza--principal .pieza__dek { font-size: 1.1rem; line-height: 1.45; font-style: normal; color: var(--tinta-suave); margin: 0; max-width: none; }
   .pared > .pieza .pieza__imagen { margin: 0.6rem 0 0; width: 100%; }
-  .pared > .todo { margin: 2.4rem 0 0; font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .pared > .todo { margin: 2.4rem 0 0; font-size: clamp(1.3rem, 6.6vw, 2rem); }
 }
 
 /* ───────── Piezas editoriales en el flujo (celular y tableta angosta) ───────── */
