@@ -5,6 +5,7 @@ import Marca from '../components/Marca.astro';
 import Pieza from '../components/Pieza.astro';
 import EditorialLayer from '../components/EditorialLayer.astro';
 import EditorialDecoration from '../components/EditorialDecoration.astro';
+import EditorialBanda from '../components/EditorialBanda.astro';
 import Saludo from '../components/Saludo.astro';
 import { todosLosArticulos, rutaArticulo } from '../lib/articulos';
 
@@ -53,15 +54,19 @@ const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7)
   <div class="pared">
 
     {principal && <Pieza articulo={principal} variante="principal" marca="subrayado" />}
+    {principal && cita && <EditorialBanda imagen="diagonal" lado="der" ancho="96vw" sangrado="-30vw" ajuste="0.6rem" />}
 
     {cita && <Pieza articulo={cita} variante="cita" marca="subrayado" />}
 
     {a && <Pieza articulo={a} variante="a" marca="circulo" />}
+    {a && b && <EditorialBanda imagen="trazo-curva" lado="izq" ancho="66vw" sangrado="-12vw" ajuste="0.4rem" />}
     {b && <Pieza articulo={b} variante="b" marca="resaltado" />}
 
     {c && <Pieza articulo={c} variante="c" marca="subrayado" />}
+    {c && d && <EditorialBanda imagen="salpicadura" lado="der" ancho="36vw" sangrado="-8vw" rotacion={8} />}
     {d && <Pieza articulo={d} variante="d" marca="circulo" />}
     {e && <Pieza articulo={e} variante="e" marca="resaltado" />}
+    {e && <EditorialBanda imagen="trazo-ola" lado="izq" ancho="64vw" sangrado="-10vw" />}
 
     <a class="todo" href="/archivo/">
       <span>Todo lo publicado</span>

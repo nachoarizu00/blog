@@ -1,0 +1,38 @@
+---
+// Pieza de la biblioteca editorial colocada EN el flujo de la página, en el aire entre bloques de texto.
+// Solo se ve en celular y tableta angosta: ahí no hay márgenes libres, así que las piezas tienen su propio lugar
+// (nunca detrás del texto). En escritorio no se dibuja: ahí trabaja EditorialDecoration.
+import catalogo from '../../public/images/editorial/catalogo.json';
+
+interface Props {
+  imagen: keyof typeof catalogo;
+  /** ancho de la pieza (cualquier unidad CSS; en vw, es la escala) */
+  ancho?: string;
+  /** de qué lado nace; «sangrado» es cuánto se sale de la pantalla por ese lado */
+  lado?: 'izq' | 'der' | 'centro';
+  sangrado?: string;
+  rotacion?: number;
+  opacidad?: number;
+  espejo?: boolean;
+  /** espacio que se resta arriba y abajo para acercar la pieza a los textos */
+  ajuste?: string;
+}
+const { imagen, ancho = '70vw', lado = 'izq', sangrado = '-8vw', rotacion = 0, opacidad = 1, espejo = false, ajuste = '0rem' } = Astro.props;
+const { ancho: w, alto: h, chico } = catalogo[imagen];
+const srcset = chico ? `/images/editorial/${imagen}-s.webp 720w, /images/editorial/${imagen}.webp ${w}w` : undefined;
+const estilo = `--b-w:${ancho};--b-rot:${rotacion}deg;--b-op:${opacidad};--b-aj:${ajuste};--b-s:${sangrado}`;
+---
+<div class={`ed-banda ed-banda--${lado}`} style={estilo} aria-hidden="true">
+  <img
+    class:list={{ 'ed-banda__img': true, 'ed--espejo': espejo }}
+    src={`/images/editorial/${imagen}.webp`}
+    srcset={srcset}
+    sizes={srcset ? `min(${ancho}, 30rem)` : undefined}
+    width={w}
+    height={h}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    draggable="false"
+  />
+</div>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EditorialLayer from '../components/EditorialLayer.astro';
 import EditorialDecoration from '../components/EditorialDecoration.astro';
+import EditorialBanda from '../components/EditorialBanda.astro';
 import { todosLosArticulos, fechaCorta, rutaArticulo, minutosDeLectura } from '../lib/articulos';
 
 const articulos = await todosLosArticulos();
@@ -21,7 +22,7 @@ for (const art of articulos) {
     <EditorialDecoration imagen="rincon" espejo
       escritorio={{ izq: '-4vw', abajo: '0rem', ancho: '20vw', rotacion: 180, opacidad: 0.9 }}
       tableta={{ izq: '-9vw', abajo: '-2rem', ancho: '28vw' }}
-      movil={{ izq: '-14vw', abajo: '-1.5rem', ancho: '46vw', opacidad: 0.7 }} />
+      movil={{ ocultar: true }} />
   </EditorialLayer>
   <section class="archivo">
     <header class="archivo__encabezado">
@@ -35,6 +36,8 @@ for (const art of articulos) {
         </svg>
       </p>
     </header>
+
+    <EditorialBanda imagen="subrayado" lado="izq" ancho="66vw" sangrado="-10vw" rotacion={-3} ajuste="1rem" />
 
     {[...porAnio].map(([anio, lista]) => (
       <section class="anio">

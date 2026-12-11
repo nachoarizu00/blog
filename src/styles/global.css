@@ -909,3 +909,29 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   .pared > .pieza .pieza__imagen { margin: 0.6rem 0 0; width: 100%; }
   .pared > .todo { margin: 2.4rem 0 0; font-size: clamp(1.6rem, 8vw, 2.2rem); }
 }
+
+/* ───────── Piezas editoriales en el flujo (celular y tableta angosta) ───────── */
+.ed-banda { display: none; }
+@media (max-width: 899px) {
+  .ed-banda {
+    display: block;
+    grid-column: 1 / -1;
+    overflow-x: clip;
+    pointer-events: none;
+    user-select: none;
+    margin: calc(var(--b-aj, 0rem) * -1) 0;
+    line-height: 0;
+  }
+  .ed-banda__img {
+    display: block;
+    width: min(var(--b-w, 70vw), 30rem);
+    max-width: none;
+    height: auto;
+    rotate: var(--b-rot, 0deg);
+    opacity: var(--b-op, 1);
+  }
+  .ed-banda--izq .ed-banda__img { margin-left: var(--b-s, -8vw); }
+  .ed-banda--der .ed-banda__img { margin-left: auto; margin-right: var(--b-s, -8vw); }
+  .ed-banda--centro .ed-banda__img { margin-inline: auto; }
+  .ed-banda + .pieza { border-top: 0; }
+}

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nota from '../components/Nota.astro';
 import EditorialLayer from '../components/EditorialLayer.astro';
 import EditorialDecoration from '../components/EditorialDecoration.astro';
+import EditorialBanda from '../components/EditorialBanda.astro';
 ---
 <Base titulo="Contacto">
   <EditorialLayer>
@@ -34,5 +35,7 @@ import EditorialDecoration from '../components/EditorialDecoration.astro';
       <p class="etiqueta">Próximamente</p>
       <Nota class="archivo__nota">estamos escribiendo esto</Nota>
     </header>
+    <EditorialBanda imagen="trazo-arco" lado="der" ancho="78vw" sangrado="-12vw" rotacion={-4} ajuste="0.5rem" />
+    <EditorialBanda imagen="estrella" lado="izq" ancho="15vw" sangrado="8vw" rotacion={12} />
   </section>
 </Base>
