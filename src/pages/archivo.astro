@@ -28,6 +28,7 @@ for (const art of articulos) {
     <header class="archivo__encabezado">
       <h1 class="archivo__titulo">archivo</h1>
       <p class="etiqueta">{articulos.length} {articulos.length === 1 ? 'texto' : 'textos'}, de más nuevo a más viejo</p>
+      <div class="archivo__deco"><EditorialBanda imagen="subrayado" lado="centro" ancho="25vw" rotacion={-3} /></div>
       <p class="archivo__marca">
         <span class="archivo__marca-texto">todo lo que hay,<br />hasta ahora</span>
         <svg class="archivo__marcador" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
@@ -36,8 +37,6 @@ for (const art of articulos) {
         </svg>
       </p>
     </header>
-
-    <EditorialBanda imagen="subrayado" lado="izq" ancho="66vw" sangrado="-10vw" rotacion={-3} ajuste="1rem" />
 
     {[...porAnio].map(([anio, lista]) => (
       <section class="anio">

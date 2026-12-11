@@ -952,3 +952,11 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   .ed-banda--flota.ed-banda--der { float: right; margin: 0.2rem var(--b-s, -8vw) 0.4rem 0.4rem; }
   .ed-banda--flota .ed-banda__img { width: 100%; margin: 0 !important; }
 }
+
+/* Archivo (celular): el subrayado acompaña a la nota, a su izquierda y entero */
+@media (max-width: 899px) {
+  .archivo__deco { position: absolute; left: 0; bottom: -0.6rem; width: min(25vw, 9rem); pointer-events: none; }
+}
+.archivo__deco .ed-banda__img { width: 100%; }
+/* en tableta ya está la pieza de fondo; solo en celular se usa esta */
+@media (min-width: 640px) { .archivo__deco { display: none; } }
