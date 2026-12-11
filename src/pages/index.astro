@@ -54,16 +54,7 @@ const [principal, cita, a, b, c, d, e] = (await todosLosArticulos()).slice(0, 7)
 
     {principal && <Pieza articulo={principal} variante="principal" marca="subrayado" />}
 
-    {cita && (
-      <blockquote class="cita">
-        <p>
-          «<Marca tipo="resaltado">{cita.data.pull ?? cita.data.dek}</Marca>»
-        </p>
-        <footer>
-          — <a href={rutaArticulo(cita)}>{cita.data.title}</a>, <span class="etiqueta">{cita.data.autor}</span>
-        </footer>
-      </blockquote>
-    )}
+    {cita && <Pieza articulo={cita} variante="cita" marca="subrayado" />}
 
     {a && <Pieza articulo={a} variante="a" marca="circulo" />}
     {b && <Pieza articulo={b} variante="b" marca="resaltado" />}
