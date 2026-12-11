@@ -123,6 +123,12 @@ def pincel():
     borde = np.clip(np.minimum(np.arange(a.shape[0]), a.shape[0] - 1 - np.arange(a.shape[0])) / 36.0, 0, 1)
     a[..., 3] = (a[..., 3] * ramp[None, :] * borde[:, None]).astype(np.uint8)
     guardar(a, 'pincel')
+    # versión suelta para la portada: solo la estela de la derecha (chispotazos y vetas finas)
+    b = a[110:310, 590:].copy()
+    r2 = np.clip(np.arange(b.shape[1]) / 90.0, 0, 1) ** 1.2 * 0.85
+    bv = np.clip(np.minimum(np.arange(b.shape[0]), b.shape[0] - 1 - np.arange(b.shape[0])) / 45.0, 0, 1)
+    b[..., 3] = (b[..., 3] * r2[None, :] * bv[:, None]).astype(np.uint8)
+    guardar(b, 'pincel-suelto')
 
 
 pincel()

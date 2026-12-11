@@ -849,7 +849,7 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
 .archivo--amplio { min-height: max(calc(100svh - 12rem), 38rem); }
 
 /* ───────── Hover de títulos: pincelazo celeste con estela de pintura ───────── */
-.pieza__titulo a, .fila__titulo .pincel, .texto__siguiente .marca {
+.fila__titulo .pincel, .texto__siguiente .marca {
   background: url('/images/editorial/pincel.webp') no-repeat 0 50% / 0% 100%;
   padding: 0.16em 0.4em;
   margin: -0.16em -0.4em;
@@ -857,10 +857,21 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   box-decoration-break: clone;
   transition: background-size 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-@media (hover: hover) {
-  .pieza__titulo a:hover, .fila a:hover .pincel, .texto__siguiente a:hover .marca { background-size: 100% 100%; }
+/* portada: salpicadura suelta que "cae" desde el centro, sin barrido de izquierda a derecha */
+.pieza__titulo a {
+  background: url('/images/editorial/pincel-suelto.webp') no-repeat 50% 55% / 0% 0%;
+  padding: 0.3em 0.5em;
+  margin: -0.3em -0.5em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.5s cubic-bezier(0.2, 1.25, 0.4, 1);
 }
-.pieza__titulo a:focus-visible, .fila a:focus-visible .pincel, .texto__siguiente a:focus-visible .marca { background-size: 100% 100%; }
+@media (hover: hover) {
+  .fila a:hover .pincel, .texto__siguiente a:hover .marca { background-size: 100% 100%; }
+  .pieza__titulo a:hover { background-size: 100% 100%; }
+}
+.fila a:focus-visible .pincel, .texto__siguiente a:focus-visible .marca { background-size: 100% 100%; }
+.pieza__titulo a:focus-visible { background-size: 100% 100%; }
 @media (prefers-reduced-motion: reduce) {
   .pieza__titulo a, .fila__titulo .pincel, .texto__siguiente .marca { transition: none; }
 }
