@@ -1,0 +1,24 @@
+---
+// Decoración de las secciones: ilustraciones en alta definición (tools/decoracion.py → public/arte/deco).
+// «rincon» va en la esquina superior derecha; «margen» sobre el borde izquierdo. Ambas se pegan al borde
+// real de la pantalla, así el corte de la pintura es el margen.
+interface Props {
+  tipo: 'rincon' | 'margen';
+  /** invierte la composición horizontalmente (por ejemplo, para el borde derecho) */
+  espejo?: boolean;
+  class?: string;
+}
+const { tipo, espejo = false, class: clase } = Astro.props;
+const medidas = { rincon: [1212, 1297], margen: [1086, 1448] } as const;
+const [ancho, alto] = medidas[tipo];
+---
+<img
+  class:list={['deco', `deco--${tipo}`, { 'deco--espejo': espejo }, clase]}
+  src={`/arte/deco/${tipo}.webp`}
+  width={ancho}
+  height={alto}
+  alt=""
+  aria-hidden="true"
+  loading={tipo === 'rincon' ? 'eager' : 'lazy'}
+  decoding="async"
+/>

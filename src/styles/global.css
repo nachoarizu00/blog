@@ -644,29 +644,25 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
 .nosotros__fuerte, .nosotros__cierre { font-weight: 650; }
 .nosotros__fuerte { font-size: 1.22em; line-height: 1.3; margin-top: 1.7em; }
 
-.nosotros__deco { position: absolute; z-index: 0; height: auto; max-width: none; pointer-events: none; user-select: none; }
-/* las que venían cortadas en la ilustración van pegadas al borde de la pantalla */
-.nosotros__deco--salpicadura-1 { right: 0; top: -5.3rem; width: clamp(14rem, 24vw, 30rem); }
-.nosotros__deco--salpicadura-2 { left: 0; top: 17.6%; width: clamp(5rem, 9vw, 11rem); }
-.nosotros__deco--salpicadura-3 { left: 0; top: 67%; width: clamp(5rem, 9vw, 11rem); }
-.nosotros__deco--puntos-1 { right: 0; top: 38.4%; width: clamp(3rem, 5.5vw, 6.5rem); }
-.nosotros__deco--garabato-4 { right: 0; top: 86.3%; width: clamp(7rem, 13vw, 16rem); }
-/* los garabatos sueltos, cerca de los márgenes */
-.nosotros__deco--garabato-1 { left: 2.5vw; top: 2%; width: clamp(6rem, 12vw, 14rem); }
-.nosotros__deco--garabato-2 { right: 2vw; top: 21.5%; width: clamp(3.5rem, 6.5vw, 8rem); }
-.nosotros__deco--garabato-3 { left: 2vw; top: 47.9%; width: clamp(2.5rem, 4.5vw, 5.5rem); }
+/* ───────── Decoración HD de las secciones ───────── */
+.deco { position: absolute; z-index: 0; height: auto; max-width: none; pointer-events: none; user-select: none; }
+.deco--rincon { top: -5.3rem; right: calc(50% - 50vw); width: clamp(15rem, 31vw, 40rem); }
+.deco--margen { left: calc(50% - 50vw); top: 16%; width: clamp(10rem, 28vw, 34rem); }
+.deco--margen.deco--espejo { left: auto; right: calc(50% - 50vw); top: 61%; width: clamp(9rem, 20vw, 26rem); scale: -1 1; }
+.archivo { position: relative; }
+.archivo--amplio { min-height: max(calc(100svh - 10rem), 50rem); }
+.archivo--amplio .deco--margen { top: auto; bottom: -2rem; width: clamp(9rem, 22vw, 28rem); }
+.archivo--amplio .archivo__nota { position: static; margin-top: 0.6rem; }
+.archivo .anio { position: relative; z-index: 1; }
 @media (max-width: 899px) {
   .nosotros__lienzo { padding-inline: 1.6rem; }
   .nosotros__texto { padding-inline: 0.3rem; }
   .nosotros__fuerte { font-size: 1.12em; }
-  .nosotros__deco--garabato-1 { left: 0; top: 0.4%; width: 20%; }
-  .nosotros__deco--salpicadura-1 { width: 34%; }
-  .nosotros__deco--salpicadura-2 { top: 20%; width: 8%; opacity: 0.85; }
-  .nosotros__deco--garabato-2 { right: -1%; top: 31%; width: 8%; }
-  .nosotros__deco--puntos-1 { top: 47%; width: 5%; }
-  .nosotros__deco--garabato-3 { left: 0.5%; top: 55%; width: 6.5%; }
-  .nosotros__deco--salpicadura-3 { top: 70%; width: 8%; }
-  .nosotros__deco--garabato-4 { right: -2%; top: 90%; width: 22%; }
+  .archivo--amplio { min-height: calc(100svh - 12rem); }
+  .archivo--amplio .deco--margen { width: 40vw; }
+  .deco--rincon { width: 54vw; }
+  .deco--margen { width: 34vw; top: 24%; opacity: 0.55; }
+  .deco--margen.deco--espejo { width: 30vw; top: 66%; opacity: 0.55; }
 }
 
 /* Nosotros usa todo el ancho de la pantalla: los dibujos cortados se pegan al borde real */
@@ -795,7 +791,7 @@ main:has(.nosotros) .nosotros__lienzo { width: 100%; margin-left: 0; }
 .archivo__marcador path { vector-effect: non-scaling-stroke; }
 .archivo__marcador .repaso { stroke-width: 1.6px; opacity: 0.7; }
 @media (min-width: 900px) {
-  .archivo__marca { position: absolute; right: 5%; top: 1.5rem; margin: 0; }
+  .archivo__marca { position: absolute; right: 31%; top: 1.5rem; margin: 0; }
 }
 
 /* ───────── Imágenes dentro del artículo ───────── */

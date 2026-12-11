@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Deco from '../components/Deco.astro';
 import { todosLosArticulos, fechaCorta, rutaArticulo, minutosDeLectura } from '../lib/articulos';
 
 const articulos = await todosLosArticulos();
@@ -11,6 +12,7 @@ for (const art of articulos) {
 ---
 <Base titulo="Archivo" descripcion="Todo lo publicado en cualquiera, del más reciente al más antiguo.">
   <section class="archivo">
+    <Deco tipo="rincon" />
     <header class="archivo__encabezado">
       <h1 class="archivo__titulo">archivo</h1>
       <p class="etiqueta">{articulos.length} {articulos.length === 1 ? 'texto' : 'textos'}, de más nuevo a más viejo</p>
