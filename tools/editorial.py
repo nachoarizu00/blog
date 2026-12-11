@@ -107,3 +107,22 @@ for n, (w, h) in catalogo.items():
 
 with open(os.path.join(SALIDA, 'catalogo.json'), 'w') as f:
     json.dump({k: {'ancho': v[0], 'alto': v[1], 'chico': v[0] > CHICO + 40} for k, v in catalogo.items()}, f, indent=1)
+
+
+# ── pincel para el hover de los títulos: la franja celeste del rincón, enderezada y con el arranque difuminado ──
+def pincel():
+    rinc = solo_celeste(leer('rincon-c'))
+    im = Image.fromarray(rinc, 'RGBA').crop((0, 130, 980, 620)).rotate(-14, expand=True, resample=Image.BICUBIC)
+    a = np.array(im)
+    a = a[225:545, 40:1040]
+    # fuera cualquier resto de tinta negra (su borde queda azulado oscuro)
+    from PIL import ImageFilter
+    negro = Image.fromarray(((a[..., 1] < 110) & (a[..., 3] > 160)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(7))
+    a[..., 3] = np.where(np.array(negro) > 0, 0, a[..., 3])
+    ramp = np.clip(np.arange(a.shape[1]) / 110.0, 0, 1) ** 1.3
+    borde = np.clip(np.minimum(np.arange(a.shape[0]), a.shape[0] - 1 - np.arange(a.shape[0])) / 36.0, 0, 1)
+    a[..., 3] = (a[..., 3] * ramp[None, :] * borde[:, None]).astype(np.uint8)
+    guardar(a, 'pincel')
+
+
+pincel()

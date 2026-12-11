@@ -44,7 +44,7 @@ for (const art of articulos) {
             <li class="fila">
               <a href={rutaArticulo(art)}>
                 <span class="fila__fecha etiqueta">{fechaCorta(art.data.fecha)}</span>
-                <span class="fila__titulo">{art.data.title}</span>
+                <span class="fila__titulo"><span class="pincel">{art.data.title}</span></span>
                 <span class="fila__meta etiqueta">
                   {art.data.seccion}<br />{art.data.autor} · {minutosDeLectura(art)} min
                 </span>

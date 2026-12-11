@@ -227,7 +227,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   overflow: visible;
   pointer-events: none;
   fill: none;
-  stroke: var(--coral);
+  stroke: var(--tinta);
   stroke-width: clamp(2px, 0.045em, 7px);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -309,21 +309,6 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   }
 }
 @keyframes dibujar { to { stroke-dashoffset: 0; } }
-.mastil__pie { display: grid; justify-items: center; gap: 0.9rem; margin-top: -3.2rem; text-align: center; position: relative; z-index: 1; }
-.mastil__lema .nota {
-  /* misma letra que el lema del cierre de página: nada de trazo a mano */
-  font-family: var(--f-titulo);
-  font-variation-settings: 'wght' 480, 'opsz' 96, 'SOFT' 0, 'WONK' 0;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  rotate: 0deg;
-  color: var(--tinta);
-  text-align: center;
-  align-items: center;
-  text-wrap: balance;
-}
-.mastil__lema .nota__flecha { stroke: var(--tinta); }
 .nota--bajando { flex-direction: column-reverse; align-items: center; gap: 0.3rem; }
 .nota__flecha--baja { width: 2.4rem; height: auto; }
 
@@ -345,7 +330,6 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   font-size: var(--tam, 2.4rem);
 }
 .pieza__titulo a::after { content: ''; position: absolute; inset: 0; }
-.pieza__titulo a:hover { text-decoration: underline; text-decoration-color: var(--celeste); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 .pieza__dek { font-size: 1.1rem; color: var(--tinta-suave); max-width: 30rem; text-wrap: pretty; }
 
 .pieza--principal { --peso: 600; --tam: clamp(2.8rem, 8vw, 6.6rem); }
@@ -513,7 +497,6 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
 }
 .texto__siguiente .marca { white-space: normal; }
 .texto__siguiente .marca svg { display: none; }
-.texto__siguiente a:hover .marca { text-decoration: underline; text-decoration-color: var(--celeste); text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 
 @media (min-width: 900px) {
   .texto__encabezado, .prosa, .texto__siguiente { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hueco); }
@@ -569,8 +552,7 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   text-wrap: balance;
   transition: translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.fila a:hover { background: var(--hielo); box-shadow: -0.9rem 0 0 var(--hielo), 0.9rem 0 0 var(--hielo); }
-.fila a:hover .fila__titulo { translate: 0.5rem 0; text-decoration: underline; text-decoration-color: var(--celeste); text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; }
+.fila a:hover .fila__titulo { translate: 0.5rem 0; }
 @media (min-width: 900px) {
   .anio { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--hueco); }
   .anio__numero { position: sticky; top: 1.5rem; }
@@ -865,3 +847,20 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
 
 /* Contacto: una página corta necesita aire para que la composición respire */
 .archivo--amplio { min-height: max(calc(100svh - 12rem), 38rem); }
+
+/* ───────── Hover de títulos: pincelazo celeste con estela de pintura ───────── */
+.pieza__titulo a, .fila__titulo .pincel, .texto__siguiente .marca {
+  background: url('/images/editorial/pincel.webp') no-repeat 0 50% / 0% 100%;
+  padding: 0.16em 0.4em;
+  margin: -0.16em -0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .pieza__titulo a:hover, .fila a:hover .pincel, .texto__siguiente a:hover .marca { background-size: 100% 100%; }
+}
+.pieza__titulo a:focus-visible, .fila a:focus-visible .pincel, .texto__siguiente a:focus-visible .marca { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .pieza__titulo a, .fila__titulo .pincel, .texto__siguiente .marca { transition: none; }
+}
