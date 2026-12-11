@@ -17,6 +17,7 @@ const src = (ancho: number) => (imagen ? `${imagen.url}?auto=format&w=${ancho}` 
   <h2 class="pieza__titulo">
     <a href={rutaArticulo(articulo)}><Titulo titulo={title} enfasis={enfasis} marca={marca} /></a>
   </h2>
+  <a class="pieza__cubre" href={rutaArticulo(articulo)} tabindex="-1" aria-hidden="true"></a>
   <p class="pieza__dek">{dek}</p>
   <p class="etiqueta">por {autor}</p>
   {imagen && (
@@ -34,3 +35,20 @@ const src = (ancho: number) => (imagen ? `${imagen.url}?auto=format&w=${ancho}` 
     </a>
   )}
 </article>
+
+<script>
+  // mide el ancho real del texto de cada título para que el redondel lo abrace (y no ocupe toda la columna)
+  function medir() {
+    document.querySelectorAll<HTMLElement>('.pieza__titulo').forEach((h) => {
+      const a = h.querySelector('a');
+      if (!a) return;
+      const r = [...a.getClientRects()];
+      if (!r.length) return;
+      const w = Math.max(...r.map((x) => x.right)) - Math.min(...r.map((x) => x.left));
+      h.style.setProperty('--tw', `${Math.round(w)}px`);
+    });
+  }
+  document.addEventListener('astro:page-load', medir);
+  window.addEventListener('resize', medir);
+  document.fonts?.ready.then(medir);
+</script>

@@ -132,3 +132,10 @@ def pincel():
 
 
 pincel()
+
+
+# ── redondel celeste para el hover de los títulos de la portada ──
+_r = Image.open(os.path.join(ORIGEN, 'redondel-f.webp')).convert('RGBA')
+_fondo = Image.new('RGBA', _r.size, (255, 255, 255, 255))
+_fondo.alpha_composite(_r)
+guardar(color_a_alfa(np.array(_fondo.convert('RGB')), 0.04), 'redondel')

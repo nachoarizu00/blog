@@ -329,7 +329,8 @@ main > * { box-sizing: border-box; max-width: var(--ancho-max); margin-inline: a
   text-wrap: balance;
   font-size: var(--tam, 2.4rem);
 }
-.pieza__titulo a::after { content: ''; position: absolute; inset: 0; }
+.pieza__cubre { position: absolute; inset: 0; z-index: 2; }
+.pieza__titulo { position: relative; isolation: isolate; }
 .pieza__dek { font-size: 1.1rem; color: var(--tinta-suave); max-width: 30rem; text-wrap: pretty; }
 
 .pieza--principal { --peso: 600; --tam: clamp(2.8rem, 8vw, 6.6rem); }
@@ -857,21 +858,36 @@ main > .ed-capa { position: absolute; inset: 0; z-index: -1; max-width: none; ma
   box-decoration-break: clone;
   transition: background-size 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-/* portada: salpicadura suelta que "cae" desde el centro, sin barrido de izquierda a derecha */
-.pieza__titulo a {
-  background: url('/images/editorial/pincel-suelto.webp') no-repeat 50% 55% / 0% 0%;
-  padding: 0.3em 0.5em;
-  margin: -0.3em -0.5em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.5s cubic-bezier(0.2, 1.25, 0.4, 1);
+/* portada: un redondel celeste pintado a pincel que se dibuja alrededor del título */
+@property --giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.pieza__titulo::before {
+  content: '';
+  position: absolute;
+  top: -0.42em; bottom: -0.42em; left: -0.8em;
+  width: calc(var(--tw, 100%) + 1.6em);
+  z-index: -1;
+  pointer-events: none;
+  background: url('/images/editorial/redondel.webp') center / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s;
 }
 @media (hover: hover) {
   .fila a:hover .pincel, .texto__siguiente a:hover .marca { background-size: 100% 100%; }
-  .pieza__titulo a:hover { background-size: 100% 100%; }
+  .pieza:hover .pieza__titulo::before { opacity: 1; animation: redondel 0.75s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
 }
 .fila a:focus-visible .pincel, .texto__siguiente a:focus-visible .marca { background-size: 100% 100%; }
-.pieza__titulo a:focus-visible { background-size: 100% 100%; }
+.pieza__titulo:has(a:focus-visible)::before { opacity: 1; animation: redondel 0.75s cubic-bezier(0.4, 0.1, 0.3, 1) both; }
+@keyframes redondel {
+  from { --giro: 0deg; }
+  to { --giro: 360deg; }
+}
+@supports (mask-image: conic-gradient(#000, #000)) {
+  .pieza__titulo::before {
+    -webkit-mask-image: conic-gradient(from 200deg at 50% 50%, #000 var(--giro), transparent calc(var(--giro) + 0.5deg));
+    mask-image: conic-gradient(from 200deg at 50% 50%, #000 var(--giro), transparent calc(var(--giro) + 0.5deg));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .pieza__titulo a, .fila__titulo .pincel, .texto__siguiente .marca { transition: none; }
+  .fila__titulo .pincel, .texto__siguiente .marca { transition: none; }
+  .pieza__titulo::before { animation: none !important; -webkit-mask-image: none; mask-image: none; }
 }
